@@ -1,0 +1,334 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5c6d6;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+.stage {
+    position: relative;
+    width: 708px;
+    height: 408px;
+    flex-shrink: 0;
+    transition: transform 0.6s ease;
+}
+.desk {
+    position: relative;
+    width: 700px;
+    height: 400px;
+    border: 4px solid #5b321e;
+    background: #d9aa79;
+    z-index: 1;
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.2),
+        0 12px 25px rgba(0, 0, 0, 0.25);
+}
+.drawer {
+    position: absolute;
+    box-sizing: border-box;
+    width: 300px;
+    height: 150px;
+    padding: 15px;
+    border: 5px solid #754323;
+    border-radius: 12px;
+    background: #e7bd91;
+    color: #56321f;
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.25),
+        0 5px 10px rgba(0, 0, 0, 0.15);
+    z-index: 0;
+    transition: transform 0.6s ease;
+    overflow: visible;
+}
+.drawer-content {
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+}
+.drawer h2 {
+    text-align: center;
+    margin-top: 5px;
+    font-size: 20px;
+}
+.drawer p {
+    text-align: center;
+    font-size: 14px;
+}
+.drawer ul {
+    padding-left: 25px;
+    font-size: 14px;
+}
+.drawer img {
+    max-width: 100%;
+    height: auto;
+}
+.drawer iframe {
+    border: 0;
+    max-width: 100%;
+}
+#website-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+.stage.open-website {
+    transform: translateY(100px);
+    transition-delay: 0.4s;
+}
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+    transition-delay: 0.4s;
+}
+#song-drawer {
+    bottom: 8px;
+    left: 50%;
+    width: 460px;
+    height: 380px;
+    margin-left: -230px;
+    padding: 15px;
+}
+.stage.open-song {
+    transform: translateY(-200px);
+    transition-delay: 0.4s;
+}
+.stage.open-song #song-drawer {
+    transform: translateY(100%);
+    transition-delay: 0.4s;
+}
+
+.spotify-player {
+    width: 100%;
+    margin: 14px 0;
+}
+.spotify-player iframe {
+    display: block;
+    width: 100%;
+    height: 352px;
+    border: 0;
+    border-radius: 12px;
+}
+#map-drawer {
+    top: 50%;
+    left: 50%;
+    width: 420px;
+    height: 300px;
+    margin: -150px 0 0 -210px;
+    z-index: 2;
+    transform: scale(0);
+}
+.stage.open-map #map-drawer {
+    transform: scale(1);
+    transition: transform 0.6s 0.4s ease;
+}
+#drawing-drawer {
+    top: 50%;
+    left: 8px;
+    width: 180px;
+    height: 300px;
+    margin-top: -150px;
+}
+.stage.open-drawing {
+    transform: translateX(100px);
+    transition-delay: 0.4s;
+}
+.stage.open-drawing #drawing-drawer {
+    transform: translateX(-100%);
+    transition-delay: 0.4s;
+}
+#list-drawer {
+    top: 50%;
+    right: 8px;
+    width: 180px;
+    height: 300px;
+    margin-top: -150px;
+}
+.stage.open-list {
+    transform: translateX(-100px);
+    transition-delay: 0.4s;
+}
+.stage.open-list #list-drawer {
+    transform: translateX(100%);
+    transition-delay: 0.4s;
+}
+.pull {
+    position: absolute;
+    background: linear-gradient(
+        90deg,
+        #8b642c,
+        #f5d27a,
+        #a47732
+    );
+    border: 2px solid #79501e;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+#pull-top {
+    width: 65px;
+    height: 12px;
+    top: -30px;
+    left: 50%;
+    margin-left: -32px;
+}
+#pull-top::before,
+#pull-top::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 18px;
+    background: linear-gradient(
+        90deg,
+        #8b642c,
+        #f5d27a
+    );
+    border-radius: 3px;
+    top: 8px;
+}
+#pull-top::before {
+    left: 5px;
+}
+#pull-top::after {
+    right: 5px;
+}
+#pull-bottom {
+    width: 65px;
+    height: 12px;
+    bottom: -30px;
+    left: 50%;
+    margin-left: -32px;
+}
+#pull-bottom::before,
+#pull-bottom::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 18px;
+    background: #c49a4a;
+    border-radius: 3px;
+    bottom: 8px;
+}
+#pull-bottom::before {
+    left: 5px;
+}
+#pull-bottom::after {
+    right: 5px;
+}
+#pull-left {
+    width: 12px;
+    height: 65px;
+    top: 50%;
+    left: -30px;
+    margin-top: -32px;
+}
+#pull-left::before,
+#pull-left::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 10px;
+    background: #c49a4a;
+    border-radius: 3px;
+    left: 8px;
+}
+#pull-left::before {
+    top: 5px;
+}
+#pull-left::after {
+    bottom: 5px;
+}
+#pull-right {
+    width: 12px;
+    height: 65px;
+    top: 50%;
+    right: -30px;
+    margin-top: -32px;
+}
+#pull-right::before,
+#pull-right::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 10px;
+    background: #c49a4a;
+    border-radius: 3px;
+    right: 8px;
+}
+#pull-right::before {
+    top: 5px;
+}
+#pull-right::after {
+    bottom: 5px;
+}
+.magnifying-glass {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 100px;
+    height: 100px;
+    background-color: rgba(173, 216, 230, 0.35);
+    border-radius: 50%;
+    border: 10px solid rgb(92, 82, 82);
+    box-sizing: border-box;
+    box-shadow:
+        inset 0 0 15px rgba(255, 255, 255, 0.8);
+    z-index: 10;
+}
+.magnifying-glass::after {
+    content: "";
+    position: absolute;
+
+    top: 70px;
+    left: 69px;
+
+    width: 12px;
+    height: 55px;
+
+    background: rgb(77, 39, 4);
+
+    border-radius: 6px;
+
+    transform: rotate(-45deg);
+    transform-origin: top center;
+}
+.object {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-image: url("candy.jpg");
+    background-size: 25px;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-size 0.3s ease;
+}
+.object.big {
+    background-size: 80px;
+}
+#website {
+    top: 40px;
+    left: 40px;
+}
+#drawing {
+    top: 280px;
+    left: 40px;
+}
+#map {
+    top: 160px;
+    left: 310px;
+}
+#list {
+    top: 40px;
+    left: 560px;
+}
+#song {
+    top: 280px;
+    left: 560px;
+}
